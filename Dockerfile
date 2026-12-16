@@ -7,6 +7,7 @@ RUN npm run build
 
 FROM php:8.5-apache
 
+# Instal dependensi sistem & ekstensi PHP yang dibutuhkan Laravel
 RUN apt-get update && apt-get install -y --no-install-recommends \
     git \
     unzip \
@@ -18,7 +19,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libxml2-dev \
     ca-certificates \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
-    && docker-php-ext-install pdo_mysql mbstring exif pcntl bcmath gd zip opcache \
+    && docker-php-ext-install pdo_mysql mbstring exif pcntl bcmath gd zip \
     && rm -rf /var/lib/apt/lists/*
 
 RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
